@@ -1,0 +1,174 @@
+@import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, "Times New Roman", serif;
+  --color-ink: #09090f;
+  --color-surface: #11111b;
+  --color-elevated: #181824;
+  --color-violet: #9d7bff;
+  --color-coral: #ff7b8a;
+  --color-mint: #4ade9b;
+  --color-amber: #ffc46b;
+}
+
+:root {
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body, #root {
+  min-height: 100%;
+}
+
+body {
+  margin: 0;
+  background: #09090f;
+  color: #f2f0f8;
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  overflow-x: hidden;
+}
+
+/* Ambient background: layered, purely CSS so it works offline */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  pointer-events: none;
+  background:
+    radial-gradient(ellipse 60% 42% at 12% -8%, rgba(157, 123, 255, 0.16), transparent 70%),
+    radial-gradient(ellipse 48% 38% at 88% 4%, rgba(255, 123, 138, 0.11), transparent 70%),
+    radial-gradient(ellipse 55% 45% at 50% 100%, rgba(74, 222, 155, 0.06), transparent 75%),
+    #09090f;
+}
+
+.ambient-bg::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.28;
+  background-image:
+    linear-gradient(rgba(255, 255, 255, 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(255, 255, 255, 0.025) 1px, transparent 1px);
+  background-size: 54px 54px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+
+.glass {
+  background: rgba(19, 19, 30, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+}
+
+.card-hover {
+  transition: transform 0.28s cubic-bezier(.2,.8,.2,1), border-color 0.25s, box-shadow 0.28s;
+}
+.card-hover:hover {
+  transform: translateY(-4px);
+  border-color: rgba(157, 123, 255, 0.42);
+  box-shadow: 0 20px 50px -22px rgba(157, 123, 255, 0.35), 0 0 0 1px rgba(157, 123, 255, 0.08);
+}
+
+.text-gradient {
+  background: linear-gradient(105deg, #ffffff 8%, #c8b6ff 48%, #ff9da8 92%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.ai-gradient {
+  background: linear-gradient(105deg, #9d7bff, #4ade9b);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+/* Artistic SVG-free covers: layered gradients + shapes */
+.cover {
+  position: relative;
+  overflow: hidden;
+}
+.cover::before {
+  content: "";
+  position: absolute;
+  width: 150%;
+  height: 150%;
+  left: -25%;
+  top: -40%;
+  transform: rotate(-12deg);
+  opacity: 0.9;
+}
+.cover::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(circle at 82% 18%, rgba(255,255,255,0.22), transparent 38%),
+              linear-gradient(to top, rgba(9,9,15,0.55), transparent 58%);
+}
+.cover-aurora { background: linear-gradient(135deg, #2e1f6b, #6d3ba8 48%, #c05a9e); }
+.cover-aurora::before { background: radial-gradient(ellipse at 25% 35%, #8b5cf6, transparent 55%), radial-gradient(ellipse at 75% 70%, #34d399, transparent 48%); }
+.cover-ember { background: linear-gradient(135deg, #4a1722, #b73c48 55%, #f59d5e); }
+.cover-ember::before { background: radial-gradient(ellipse at 70% 30%, #ff7b8a, transparent 52%), radial-gradient(ellipse at 20% 80%, #f59e0b, transparent 50%); }
+.cover-nebula { background: linear-gradient(135deg, #11183d, #3730a3 55%, #7c3aed); }
+.cover-nebula::before { background: radial-gradient(ellipse at 30% 25%, #6366f1, transparent 55%), radial-gradient(ellipse at 80% 75%, #ec4899, transparent 45%); }
+.cover-mint { background: linear-gradient(135deg, #0b3630, #0f766e 55%, #34d399); }
+.cover-mint::before { background: radial-gradient(ellipse at 25% 70%, #4ade9b, transparent 55%), radial-gradient(ellipse at 80% 20%, #38bdf8, transparent 45%); }
+.cover-sunset { background: linear-gradient(135deg, #4c1d4b, #c2410c 55%, #fbbf24); }
+.cover-sunset::before { background: radial-gradient(ellipse at 20% 20%, #fb7185, transparent 52%), radial-gradient(ellipse at 80% 75%, #f59e0b, transparent 55%); }
+.cover-ocean { background: linear-gradient(135deg, #0b2545, #0e7490 55%, #38bdf8); }
+.cover-ocean::before { background: radial-gradient(ellipse at 75% 25%, #22d3ee, transparent 52%), radial-gradient(ellipse at 25% 75%, #6366f1, transparent 48%); }
+.cover-mono { background: linear-gradient(135deg, #18181f, #3f3f4e 55%, #8b8b9e); }
+.cover-mono::before { background: radial-gradient(ellipse at 30% 30%, #a1a1aa, transparent 50%), radial-gradient(ellipse at 75% 70%, #52525b, transparent 50%); }
+.cover-lime { background: linear-gradient(135deg, #1a2e05, #4d7c0f 55%, #a3e635); }
+.cover-lime::before { background: radial-gradient(ellipse at 25% 70%, #84cc16, transparent 52%), radial-gradient(ellipse at 80% 25%, #2dd4bf, transparent 45%); }
+
+/* Abstract orbital rings on cover */
+.cover-orbits::before {
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.18);
+  box-shadow: inset 0 0 0 34px rgba(255,255,255,0.035), inset 0 0 0 68px rgba(255,255,255,0.025);
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+.animate-fade-up { animation: fadeUp 0.5s cubic-bezier(.2,.8,.2,1) both; }
+
+@keyframes shimmer {
+  0% { background-position: -400px 0; }
+  100% { background-position: 400px 0; }
+}
+.skeleton {
+  background: linear-gradient(90deg, rgba(255,255,255,0.04) 25%, rgba(255,255,255,0.09) 50%, rgba(255,255,255,0.04) 75%);
+  background-size: 800px 100%;
+  animation: shimmer 1.6s infinite linear;
+}
+
+@keyframes pulseGlow {
+  0%, 100% { opacity: 0.6; }
+  50% { opacity: 1; }
+}
+.pulse-glow { animation: pulseGlow 2.4s ease-in-out infinite; }
+
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-8px); }
+}
+.float-slow { animation: floatSlow 6s ease-in-out infinite; }
+
+/* Scrollbar */
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.13); border-radius: 99px; }
+::-webkit-scrollbar-thumb:hover { background: rgba(157,123,255,0.45); }
+
+textarea, input, select {
+  font-family: inherit;
+}
+::selection { background: rgba(157, 123, 255, 0.4); color: #fff; }

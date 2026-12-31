@@ -1,0 +1,25 @@
+{
+  "name": "lumen-ai-community",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Lumen — an AI-powered Web 2.0 creative community built with MERN, Google AI Studio (Gemini) and MongoDB Atlas",
+  "workspaces": [
+    "server",
+    "client"
+  ],
+  "scripts": {
+    "dev": "concurrently -k -n API,WEB -c magenta,cyan \"npm run dev -w server\" \"npm run dev -w client\"",
+    "dev:server": "npm run dev -w server",
+    "dev:client": "npm run dev -w client",
+    "build": "npm run build -w client",
+    "start": "npm run start -w server",
+    "seed": "npm run seed -w server",
+    "check": "npm run build -w client && node --check server/src/index.js"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}
